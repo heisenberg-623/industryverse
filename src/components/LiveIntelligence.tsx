@@ -5,7 +5,8 @@ import { Activity, ExternalLink, RefreshCw } from "lucide-react";
 
 type Metric = { code: string; label: string; unit: string; group: string; value: number | null; year: string | null; source: string; sourceUrl: string };
 type Article = { title: string; url: string; domain?: string; publishedAt?: string; sourceCountry?: string };
-type ResearchWork = { title: string; date?: string; url: string; journal?: string; authors?: string };\ntype Snapshot = { updatedAt: string; metrics: Metric[]; news: Article[]; research: ResearchWork[]; providers: { name: string; url: string; coverage: string }[] };
+type ResearchWork = { title: string; date?: string; url: string; journal?: string; authors?: string };
+type Snapshot = { updatedAt: string; metrics: Metric[]; news: Article[]; research: ResearchWork[]; providers: { name: string; url: string; coverage: string }[] };
 
 export default function LiveIntelligence() {
   const [data, setData] = useState<Snapshot | null>(null);
