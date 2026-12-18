@@ -52,7 +52,8 @@ export async function GET() {
     updatedAt: new Date().toISOString(), metrics, news, research,
     providers: [
       { name: "World Bank Open Data", url: "https://data.worldbank.org/", coverage: "Global economic and industrial indicators" },
-      { name: "GDELT Project", url: "https://www.gdeltproject.org/", coverage: "Recent news coverage from monitored global sources" },\n      { name: "OpenAlex", url: "https://openalex.org/", coverage: "Scholarly works and research metadata" }
+      { name: "GDELT Project", url: "https://www.gdeltproject.org/", coverage: "Recent news coverage from monitored global sources" },
+      { name: "OpenAlex", url: "https://openalex.org/", coverage: "Scholarly works and research metadata" }
     ]
   }, { headers: { "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600" } });
 }
