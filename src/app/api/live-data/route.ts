@@ -6,7 +6,15 @@ const indicators = [
   { code: "NY.GDP.MKTP.KD.ZG", label: "Global GDP growth", unit: "%", group: "Economy" },
   { code: "FP.CPI.TOTL.ZG", label: "Global inflation", unit: "%", group: "Economy" },
   { code: "NV.IND.MANF.ZS", label: "Manufacturing value added", unit: "% of GDP", group: "Industry" },
-  { code: "EG.USE.PCAP.KG.OE", label: "Energy use per person", unit: "kg oil equivalent", group: "Energy" }
+  { code: "EG.USE.PCAP.KG.OE", label: "Energy use per person", unit: "kg oil equivalent", group: "Energy" },
+  { code: "NV.IND.TOTL.ZS", label: "Industry value added", unit: "% of GDP", group: "Industry" },
+  { code: "NV.AGR.TOTL.ZS", label: "Agriculture value added", unit: "% of GDP", group: "Agriculture" },
+  { code: "NV.SRV.TOTL.ZS", label: "Services value added", unit: "% of GDP", group: "Services" },
+  { code: "NE.EXP.GNFS.ZS", label: "Exports of goods and services", unit: "% of GDP", group: "Trade" },
+  { code: "NE.IMP.GNFS.ZS", label: "Imports of goods and services", unit: "% of GDP", group: "Trade" },
+  { code: "BX.KLT.DINV.WD.GD.ZS", label: "Foreign direct investment inflows", unit: "% of GDP", group: "Investment" },
+  { code: "EG.FEC.RNEW.ZS", label: "Renewable energy consumption", unit: "% of total final energy", group: "Energy" },
+  { code: "EG.ELC.ACCS.ZS", label: "Access to electricity", unit: "% of population", group: "Energy" }
 ];
 
 async function getIndicator(item: typeof indicators[number]) {
