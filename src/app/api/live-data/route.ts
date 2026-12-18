@@ -22,6 +22,20 @@ async function getIndicator(item: typeof indicators[number]) {
   }
 }
 
+async function getResearch() {
+  try {
+    const params = new URLSearchParams({ search: "industry technology energy manufacturing", "per-page": "8", sort: "publication_date:desc", select: "id,doi,title,publication_date,authorships,primary_location" });
+    const response = await fetch(`https://api.openalex.org/works?${params}`, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("OpenAlex request failed");
+    const payload = await response.json();
+    return (payload.results ?? []).map((work: any) => ({
+      title: work.title, date: work.publication_date, url: work.doi ?? work.primary_location?.landing_page_url ?? work.id,
+      journal: work.primary_location?.source?.display_name ?? "Research publication",
+      authors: (work.authorships ?? []).slice(0, 3).map((a: any) => a.author?.display_name).filter(Boolean).join(", ")
+    })).filter((work: any) => work.title && work.url);
+  } catch { return []; }
+}
+
 async function getNews() {
   try {
     const params = new URLSearchParams({ query: "(industry OR manufacturing OR energy OR technology OR finance OR agriculture OR shipping)", mode: "ArtList", format: "json", maxrecords: "12", timespan: "7d", sort: "DateDesc" });
@@ -33,12 +47,12 @@ async function getNews() {
 }
 
 export async function GET() {
-  const [metrics, news] = await Promise.all([Promise.all(indicators.map(getIndicator)), getNews()]);
+  const [metrics, news, research] = await Promise.all([Promise.all(indicators.map(getIndicator)), getNews(), getResearch()]);
   return NextResponse.json({
-    updatedAt: new Date().toISOString(), metrics, news,
+    updatedAt: new Date().toISOString(), metrics, news, research,
     providers: [
       { name: "World Bank Open Data", url: "https://data.worldbank.org/", coverage: "Global economic and industrial indicators" },
-      { name: "GDELT Project", url: "https://www.gdeltproject.org/", coverage: "Recent news coverage from monitored global sources" }
+      { name: "GDELT Project", url: "https://www.gdeltproject.org/", coverage: "Recent news coverage from monitored global sources" },\n      { name: "OpenAlex", url: "https://openalex.org/", coverage: "Scholarly works and research metadata" }
     ]
   }, { headers: { "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600" } });
 }
