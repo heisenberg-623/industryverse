@@ -1,6 +1,21 @@
-node_modules
-.next
-.open-next
-.env
-.env.local
+# Dependencies
+node_modules/
+
+# Next.js / build output
+.next/
+.open-next/
+out/
+build/
+dist/
+
+# Local environment files and secrets
+.env*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Deployment / tooling
+.vercel/
 .DS_Store
+*.log
